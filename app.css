@@ -297,3 +297,4 @@ dialog .aksi{position:sticky;bottom:0;background:var(--kartu);padding:10px 0 2px
 @keyframes jatuh{to{transform:translateY(420px) rotate(540deg);opacity:0}}
 .bayarlist .btn{white-space:nowrap}@media(min-width:760px){.bayarlist li{grid-template-columns:auto minmax(0,1fr) 210px 64px 170px}}
 .kepala>.profilwrap{flex:none}.cariatas{flex:1 1 200px;max-width:420px}.kepala .spasi{flex:1 1 0}
+.versi{text-align:center;font-size:13px;color:var(--samar);margin-top:8px}

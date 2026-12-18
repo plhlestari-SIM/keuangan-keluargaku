@@ -35,6 +35,7 @@ const KAT = {
 };
 const JENIS = { masuk: ['Pemasukan', 'turun'], keluar: ['Pengeluaran', 'naik'], modal: ['Modal melaut', 'perahu'], saldo: ['Uang awal', 'uang'], tabungan: ['Tabungan', 'celengan'], utang: ['Utang', 'utang'] };
 const MOTIVASI = [{ teks: 'Sedikit demi sedikit, hasil laut hari ini jadi bekal anak esok hari.', situasi: 'umum' }];
+const VERSI_APP = 'v7';
 const TABEL = ['Target', 'Mutasi', 'Utang', 'Bayar', 'Catatan'];
 const NAMA_PERAN = { platform: 'Admin platform', admin: 'Admin lembaga', pengurus: 'Pengurus', anggota: 'Anggota' };
 const HAL_AWAL = { anggota: 'beranda', pengurus: 'kelompok', admin: 'ringkasan', platform: 'plembaga' };
@@ -98,6 +99,7 @@ function panggil(aksi, data = {}) {
     janji = fetch(window.KK_SERVER, { method: 'POST', body: JSON.stringify({ aksi, token: S.token, data }), signal: henti.signal }).then(r => r.json()).finally(() => clearTimeout(jam));
   } else return Promise.reject(new Error('Alamat server belum diisi di setelan.js.'));
   return janji.catch(() => { throw new Error('Server belum bisa dihubungi. Coba lagi sebentar.'); }).then(r => {
+    if (r && typeof r === 'object') { const v = r.versi || 'lama'; if (S.versiServer !== v) { S.versiServer = v; ls.set('vserver', v); } }
     if (r && r.success) return r;
     const g = new Error(r && r.message || 'Ada gangguan. Coba lagi.'); g.kode = r && r.kode; g.dariServer = true;
     if (g.kode === 'SESI' && S.user) { S.sesiHabis = true; gambar(); }
@@ -283,14 +285,14 @@ function gambar() {
   const pb = pemberitahuan().length, cariBoleh = pencatat() || u.peran === 'admin';
   app.innerHTML = `<nav class="nav takcetak" aria-label="Menu utama"><div class="merek">${G.perahu}<span>Keuangan<br>Keluargaku</span></div>${menu.map(([h, n, i, l]) =>
     `<button data-a="${h === 'catat' ? 'catat' : 'ke:' + h}" class="${h === 'catat' ? 'catat' : ''} ${l === 1 ? 'sempitsaja' : l === 2 ? 'lebarsaja' : ''}" ${h === S.hal || (l === 1 && induk) ? 'aria-current="page"' : ''} title="${n}">${ik(i)}<span>${n}</span></button>`).join('')}
-    <div class="kakinav"><span class="avatar">${e(inisial(u.nama))}</span><span><b>${e(u.nama)}</b><small>${NAMA_PERAN[u.peran]}</small></span></div></nav>
+    <div class="kakinav"><span class="avatar">${e(inisial(u.nama))}</span><span><b>${e(u.nama)}</b><small>${NAMA_PERAN[u.peran]} · ${VERSI_APP}</small></span></div></nav>
     <div class="badan2"><header class="kepala takcetak">${induk ? `<button class="btn ikonsaja sempitsaja" data-a="ke:lainnya" aria-label="Kembali ke menu lainnya">${ik('kiri')}</button>` : `<span class="merekhp sempitsaja">${G.perahu}<b>Keuangan Keluargaku</b></span>`}
       <button class="btn ikonsaja polos lebarsaja" data-a="lipat" aria-label="Lipat atau buka menu samping">${ik('menu')}</button>
       ${cariBoleh ? `<form class="cariatas lebarsaja" data-f="cariAtas" role="search"><label for="cariAtas" class="sr">Cari</label>${ik('kaca')}<input id="cariAtas" name="q" type="search" autocomplete="off" value="${e(S.qAtas || '')}" placeholder="${pencatat() ? 'Cari catatan, misalnya solar' : 'Cari nama atau nomor HP'}"></form>` : ''}
       <span class="spasi"></span><span id="status">${statusHtml()}</span>
       <button class="lonceng" data-a="lonceng" aria-label="Pemberitahuan${pb ? ', ' + pb + ' baru' : ''}">${ik('lonceng')}${pb ? `<b aria-hidden="true">${pb}</b>` : ''}</button>
       <div class="profilwrap"><button class="profilchip" data-a="menuProfil" aria-haspopup="menu" aria-expanded="${!!S.menuP}" aria-label="Menu akun ${e(u.nama)}"><span class="avatar">${e(inisial(u.nama))}</span><span class="lebarsaja"><b>${e(u.nama)}</b><small>${NAMA_PERAN[u.peran]}</small></span>${ik('bawah')}</button>${S.menuP ? menuProfil() : ''}</div></header>
-    <main class="isi">${sapa()}${S.memoriPenuh ? `<p class="info merah">${ik('awas')}Memori HP penuh atau tertutup. Jangan tutup aplikasi sebelum semua catatan terkirim.</p>` : ''}${HAL[S.hal]()}</main></div>`;
+    <main class="isi">${sapa()}${S.memoriPenuh ? `<p class="info merah">${ik('awas')}Memori HP penuh atau tertutup. Jangan tutup aplikasi sebelum semua catatan terkirim.</p>` : ''}${HAL[S.hal]()}${versiHtml()}</main></div>`;
   if (pos) { const x = document.getElementById(pos[0]); if (x) { x.focus(); try { x.setSelectionRange(pos[1], pos[1]); } catch (y) { /* abaikan */ } } }
 }
 const menuProfil = () => { const g = document.documentElement.dataset.theme === 'dark'; return `<div class="menup" role="menu"><button role="menuitem" data-a="ke:profil">${ik('setelan')}Profil dan pengaturan</button><button role="menuitem" data-a="gelap">${ik('bulan')}Mode gelap: ${g ? 'menyala' : 'mati'}</button><button role="menuitem" data-a="keluar">${ik('pintu')}Keluar</button></div>`; };
@@ -298,6 +300,11 @@ function sapa() {
   const u = S.user, b = S.hal === 'beranda';
   const sub = b ? 'Ini ringkasan keuangan keluarga Ibu. Semua angka hanya terlihat oleh Ibu.' : u.peran === 'platform' ? 'Admin platform · semua lembaga' : u.peran === 'admin' ? 'Admin lembaga · ' + ((S.adm && S.adm.lembaga) || u.lembaga || '') : u.kelompok + ', ' + u.desa;
   return `<div class="sapa"><div><h1>${b ? salam() + ', ' + e(sapaan(u.nama)) + '!' : JUDUL[S.hal]}</h1><p>${e(sub)}</p></div>${b ? pilihBulan('kecil') : ''}</div>`;
+}
+// Versi tampilan dan versi server. Bila berbeda, pengelola perlu memperbarui Apps Script.
+function versiHtml() {
+  const v = S.versiServer, beda = v && v !== VERSI_APP, kelola = S.user && S.user.peran !== 'anggota';
+  return `${beda && kelola ? `<p class="info kuning">${ik('awas')}<span><b>Server belum diperbarui.</b> Tampilan sudah ${VERSI_APP}, tetapi server Apps Script masih ${v === 'lama' ? 'versi lama' : v}. Beberapa fitur bisa gagal sampai Apps Script diperbarui.</span></p>` : ''}<p class="versi">Keuangan Keluargaku ${VERSI_APP} · server ${v ? (v === 'lama' ? 'versi lama' : v) : 'belum dicek'}</p>`;
 }
 const salam = () => { const j = new Date().getHours(); return 'Selamat ' + (j < 11 ? 'pagi' : j < 15 ? 'siang' : j < 18 ? 'sore' : 'malam'); };
 function ke(h) { S.hal = h; S.menuP = false; if (h === 'arisan') muatArisan(); S.saring.batas = 40; gambar(); window.scrollTo(0, 0); const a = $('main'); if (a) { a.tabIndex = -1; a.style.outline = 'none'; a.focus({ preventScroll: true }); } if (['kelompok', 'ringkasan', 'akelompok', 'pengguna', 'amotivasi', 'plembaga'].includes(h)) segarkan(); }
@@ -609,7 +616,7 @@ function halDepan() {
 
   <section class="ajakbawah"><div><span>Siap memulai?</span><h2>Mulai catat hari ini, keluarga lebih tenang esok hari</h2><p>Bergabung bersama ibu-ibu nelayan lain yang sudah belajar mengatur uang keluarga.</p><button class="btn kuning besar" data-a="gerbang:daftar">${ik('tambah')}Daftar sekarang</button></div>${G.laut}</section>
   </main>
-  <footer class="depankaki"><div class="merekdepan">${G.perahu}<b>Keuangan Keluargaku</b></div><small>Aplikasi pencatatan keuangan keluarga, didampingi lembaga pendamping kelompok.</small><button class="tautan" data-a="gerbang:lupa">Lupa kata sandi</button></footer>
+  <footer class="depankaki"><div class="merekdepan">${G.perahu}<b>Keuangan Keluargaku</b></div><small>Aplikasi pencatatan keuangan keluarga, didampingi lembaga pendamping kelompok. Versi ${VERSI_APP}.</small><button class="tautan" data-a="gerbang:lupa">Lupa kata sandi</button></footer>
   <button class="masukpojok" data-a="gerbang:masuk" aria-label="Masuk untuk anggota, pengurus, dan admin">${ik('pintu')}Masuk</button>
 </div>`;
 }
@@ -910,6 +917,7 @@ document.addEventListener('visibilitychange', () => {
 
 function mulai() {
   const tema = ls.get('tema'); if (tema) document.documentElement.dataset.theme = tema;
+  S.versiServer = ls.get('vserver') || '';
   if (ls.get('lipat')) document.documentElement.classList.add('lipat');
   const s = ls.get('sesi');
   if (s && s.user && s.token) { S.token = s.token; S.user = s.user; muatHp(s.user); S.hal = HAL_AWAL[s.user.peran] || 'beranda'; }
