@@ -477,17 +477,66 @@ const HAL = {
 };
 
 // ── Halaman masuk ───────────────────────────────────────────
-let gerbang = 'masuk';
+let gerbang = 'awal';
 const PRIVASI = `<ul class="tumpuk"><li><b>Catatan Ibu milik Ibu.</b> Pengurus dan admin tidak bisa melihat pemasukan, pengeluaran, utang, atau rupiah tabungan Ibu di aplikasi.</li><li><b>Pengurus melihat persentase</b> capaian target Ibu dan jumlah tabungan seluruh kelompok.</li><li><b>Admin lembaga hanya melihat jumlah gabungan</b> dari kelompok di lembaganya. Lembaga lain tidak bisa melihat data lembaga Ibu.</li><li><b>Data disimpan di Google Sheets pengelola aplikasi.</b> Petugas yang memegang akun Google tersebut secara teknis bisa membuka data itu. Tanyakan kepada lembaga Ibu siapa petugasnya.</li><li><b>Data juga disimpan di HP ini</b> supaya bisa dibuka tanpa sinyal. Tekan Keluar sebelum meminjamkan atau menjual HP.</li></ul>`;
 const LIHAT = '<label class="centang"><input type="checkbox" data-lihat><span>Tampilkan kata sandi</span></label>';
 function halGerbang() {
   const hp = S.pakaiEmail ? '<label>Email admin platform<input name="no_hp" id="hp" type="email" inputmode="email" autocomplete="username" placeholder="nama@lembaga.org" required></label>' : '<label>Nomor HP<input name="no_hp" id="hp" type="tel" inputmode="tel" autocomplete="username" placeholder="0812 3456 7890" required></label>', sandi = (n, l, a) => `<label>${l}<input name="${n}" type="password" autocomplete="${a}" minlength="${a === 'new-password' ? 8 : 1}" required></label>${n === 'lama' ? '' : LIHAT}`, galat = '<p class="galat" role="alert"></p>';
-  const isi = S.user && S.user.wajib_ganti ? `<form class="kartu" data-f="gantiSandi"><h1>Buat kata sandi baru</h1><p>Demi keamanan, ganti kata sandi sementara dengan milik Ibu sendiri.</p>${sandi('lama', 'Kata sandi sementara', 'current-password')}${sandi('baru', 'Kata sandi baru, minimal 8 huruf atau angka', 'new-password')}${galat}<button class="btn utama">Simpan</button></form>`
-    : gerbang === 'daftar' ? `<form class="kartu" data-f="daftar"><h1>Daftar anggota baru</h1><label>Nama<input name="nama" autocomplete="name" maxlength="60" required></label>${hp}<label>Email<input name="email" type="email" autocomplete="email" required></label><label>Kode kelompok dari pengurus<input name="kode" maxlength="6" autocapitalize="characters" autocomplete="off" required></label>${sandi('sandi', 'Kata sandi, minimal 8 huruf atau angka', 'new-password')}<div class="info">${PRIVASI}</div><label class="centang"><input type="checkbox" name="setuju" required><span>Saya sudah membaca dan setuju.</span></label>${galat}<button class="btn utama">Daftar</button><button type="button" class="tautan" data-a="gerbang:masuk">Sudah punya akun? Masuk</button></form>`
-    : gerbang === 'lupa' ? `<form class="kartu" data-f="lupa"><h1>Lupa kata sandi</h1><p>Kami kirim kode 6 angka ke email Ibu.</p>${hp}${galat}<button class="btn utama">Kirim kode</button><button type="button" class="tautan" data-a="gerbang:masuk">Kembali</button></form>`
-    : gerbang === 'kode' ? `<form class="kartu" data-f="kode"><h1>Masukkan kode</h1><p>Buka email Ibu, lalu salin 6 angkanya ke sini.</p>${hp}<label>Kode dari email<input name="kode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></label>${sandi('baru', 'Kata sandi baru, minimal 8 huruf atau angka', 'new-password')}${galat}<button class="btn utama">Simpan kata sandi</button><button type="button" class="tautan" data-a="gerbang:masuk">Kembali</button></form>`
-    : `<form class="kartu" data-f="masuk"><div><h1>Keuangan Keluargaku</h1><p>Catat uang keluarga dan tabungan Ibu dengan mudah.</p></div>${hp}${sandi('sandi', 'Kata sandi', 'current-password')}${galat}<button class="btn utama">Masuk</button><div class="baris antara"><button type="button" class="tautan" data-a="gerbang:daftar">Daftar anggota baru</button><button type="button" class="tautan" data-a="gerbang:lupa">Lupa kata sandi</button></div><button type="button" class="tautan kecil" data-a="pakaiEmail">${S.pakaiEmail ? 'Masuk dengan nomor HP' : 'Admin platform? Masuk dengan email'}</button></form>`;
-  return `<main class="gerbang">${G.pantai}${isi}</main>`;
+  const isi = S.user && S.user.wajib_ganti ? `<form class="formmasuk" data-f="gantiSandi"><h1>Buat kata sandi baru</h1><p>Demi keamanan, ganti kata sandi sementara dengan milik Ibu sendiri.</p>${sandi('lama', 'Kata sandi sementara', 'current-password')}${sandi('baru', 'Kata sandi baru, minimal 8 huruf atau angka', 'new-password')}${galat}<button class="btn utama">Simpan</button></form>`
+    : gerbang === 'daftar' ? `<form class="formmasuk" data-f="daftar"><h1>Daftar anggota baru</h1><label>Nama<input name="nama" autocomplete="name" maxlength="60" required></label>${hp}<label>Email<input name="email" type="email" autocomplete="email" required></label><label>Kode kelompok dari pengurus<input name="kode" maxlength="6" autocapitalize="characters" autocomplete="off" required></label>${sandi('sandi', 'Kata sandi, minimal 8 huruf atau angka', 'new-password')}<div class="info">${PRIVASI}</div><label class="centang"><input type="checkbox" name="setuju" required><span>Saya sudah membaca dan setuju.</span></label>${galat}<button class="btn utama">Daftar</button><button type="button" class="tautan" data-a="gerbang:masuk">Sudah punya akun? Masuk</button></form>`
+    : gerbang === 'lupa' ? `<form class="formmasuk" data-f="lupa"><h1>Lupa kata sandi</h1><p>Kami kirim kode 6 angka ke email Ibu.</p>${hp}${galat}<button class="btn utama">Kirim kode</button><button type="button" class="tautan" data-a="gerbang:masuk">Kembali</button></form>`
+    : gerbang === 'kode' ? `<form class="formmasuk" data-f="kode"><h1>Masukkan kode</h1><p>Buka email Ibu, lalu salin 6 angkanya ke sini.</p>${hp}<label>Kode dari email<input name="kode" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required></label>${sandi('baru', 'Kata sandi baru, minimal 8 huruf atau angka', 'new-password')}${galat}<button class="btn utama">Simpan kata sandi</button><button type="button" class="tautan" data-a="gerbang:masuk">Kembali</button></form>`
+    : `<form class="formmasuk" data-f="masuk"><div><h1>Masuk</h1><p>Lanjutkan mencatat keuangan keluarga Ibu.</p></div>${hp}${sandi('sandi', 'Kata sandi', 'current-password')}<button type="button" class="tautan lupa" data-a="gerbang:lupa">Lupa kata sandi?</button>${galat}<button class="btn utama">Masuk</button><div class="atau"><span>atau</span></div><button type="button" class="btn lebar" data-a="pakaiEmail">${ik(S.pakaiEmail ? 'orang' : 'perisai')}${S.pakaiEmail ? 'Masuk dengan nomor HP' : 'Masuk sebagai admin platform'}</button><p class="bawahform">Belum punya akun? <button type="button" class="tautan" data-a="gerbang:daftar">Daftar di sini</button></p></form>`;
+  if (gerbang === 'awal' && !(S.user && S.user.wajib_ganti)) return halDepan();
+  const sb = S.user && S.user.wajib_ganti ? ['Satu langkah lagi', 'Buat kata sandi sendiri', 'Pakai kata sandi yang mudah Ibu ingat tetapi sulit ditebak orang lain. Jangan berikan kepada siapa pun, termasuk pengurus.']
+    : gerbang === 'daftar' ? ['Ayo bergabung', 'Mulai catat keuangan keluarga', 'Daftar dengan kode kelompok dari pengurus. Catatan keuangan Ibu hanya bisa dilihat oleh Ibu sendiri.']
+    : gerbang === 'lupa' || gerbang === 'kode' ? ['Tenang, Bu', 'Kata sandi bisa dibuat ulang', 'Kami kirim kode ke email Ibu. Semua catatan keuangan tetap aman dan tidak hilang.']
+    : ['Selamat datang', 'Keuangan Keluargaku', 'Setiap rupiah yang dicatat hari ini adalah langkah kecil menuju keluarga yang lebih tenang. Sisihkan dulu, belanjakan kemudian.'];
+  return `<main class="gerbang masukbaru">${S.user ? '' : `<button type="button" class="kembalidepan" data-a="gerbang:awal">${ik('kiri')}Halaman depan</button>`}<div class="kotakmasuk"><aside class="sambut"><span class="b1"></span><span class="b2"></span><span class="b3"></span><div>${G.perahu}<p class="halo">${sb[0]}</p><h2>${sb[1]}</h2><p>${sb[2]}</p></div></aside><div class="sisiform">${isi}</div></div></main>`;
+}
+// ── Halaman depan: literasi keuangan keluarga, tombol Daftar besar, Masuk kecil di pojok ──
+const hitungSisih = (hari, bln) => `<p class="kecil">Jika menyisihkan <b>${rp(hari)}</b> setiap hari selama <b>${bln} bulan</b>:</p><p class="hasilhit angka">${rp(hari * 30 * bln)}</p><ul class="rinci"><li><span>Per minggu</span><b class="angka">${rp(hari * 7)}</b></li><li><span>Per bulan</span><b class="angka">${rp(hari * 30)}</b></li><li><span>Setara</span><b>${hari * 30 * bln >= 1500000 ? 'biaya seragam dan buku sekolah satu anak' : hari * 30 * bln >= 500000 ? 'beberapa hari solar saat paceklik' : 'beberapa kali belanja dapur'}</b></li></ul>`;
+function halDepan() {
+  const kartu = (ikon, w, judul, isi, contoh) => `<article class="kartu literasi ${w}"><span class="ikon">${ik(ikon)}</span><h3>${judul}</h3><p>${isi}</p>${contoh ? `<p class="contoh">${contoh}</p>` : ''}</article>`;
+  const rumus = (kiri, kanan, ket) => `<div class="rumus"><p><span>${kiri}</span><b>=</b><span class="hasil">${kanan}</span></p><small>${ket}</small></div>`;
+  return `<div class="depan">
+  <header class="depankepala"><div class="merekdepan">${G.perahu}<b>Keuangan Keluargaku</b></div><nav aria-label="Bagian halaman"><button data-a="gulir:literasi">Literasi</button><button data-a="gulir:logika">Logika uang</button><button data-a="gulir:hitung">Hitung tabungan</button><button data-a="gulir:cara">Cara mulai</button></nav><button class="btn utama kecilkan" data-a="gerbang:daftar">Daftar</button></header>
+  <main id="isiDepan">
+  <section class="pahlawan"><div class="pteks"><span class="lencana">${ik('perahu')}Teman catat keuangan keluarga pesisir</span>
+    <h1>Keluarga kuat berawal dari <em>catatan yang rapi</em></h1>
+    <p class="lead">Hasil laut naik turun mengikuti musim. Dengan mencatat setiap hari, Ibu tahu ke mana uang pergi, bisa menyisihkan untuk masa paceklik, dan pelan-pelan mewujudkan impian keluarga.</p>
+    <div class="ajak"><button class="btn utama besar" data-a="gerbang:daftar">${ik('tambah')}Daftar sekarang, gratis</button><button class="btn besar" data-a="gulir:literasi">Pelajari dulu</button></div>
+    <ul class="fakta"><li>${ik('uang')}<span><b>Gratis</b><small>Tanpa biaya</small></span></li><li>${ik('awanmati')}<span><b>Tanpa sinyal</b><small>Tetap bisa mencatat</small></span></li><li>${ik('perisai')}<span><b>Rahasia</b><small>Hanya Ibu yang melihat</small></span></li></ul></div>
+    <div class="pgambar" aria-hidden="true"><div class="lingkar"></div>${G.pantai}<div class="hp"><div class="hplayar"><small>Selamat pagi,</small><b>Ibu Siti</b><div class="hpsaldo"><small>Sisa uang keluarga</small><b>Rp1.250.000</b></div><div class="hptombol"><span>${ik('turun')}Masuk</span><span>${ik('naik')}Keluar</span><span>${ik('celengan')}Tabung</span></div><small class="hpj">Catatan terakhir</small><ul><li>${ik('ikan')}<span>Hasil melaut</span><b class="plus">+450.000</b></li><li>${ik('solar')}<span>Solar</span><b>−120.000</b></li><li>${ik('celengan')}<span>Tabungan sekolah</span><b>−50.000</b></li></ul></div></div>
+      <div class="melayang"><small>Target tabungan</small><b>Sekolah anak</b><div class="batang"><i style="width:68%"></i></div><small>68% tercapai</small></div><p class="contohket">Contoh tampilan</p></div></section>
+
+  <section class="bagian" id="literasi"><span class="lencana">Literasi keuangan keluarga</span><h2>Empat kebiasaan yang menguatkan keluarga</h2><p class="lead">Tidak perlu pandai berhitung. Cukup kebiasaan kecil yang dilakukan terus-menerus.</p>
+    <div class="kisi4">${kartu('keluarga', 'teal', 'Kebutuhan dulu, keinginan kemudian', 'Kebutuhan adalah yang harus ada: makan, sekolah anak, obat, dan modal melaut. Keinginan adalah yang menyenangkan tetapi bisa ditunda.', 'Tanyakan: “Kalau tidak dibeli hari ini, apa yang terjadi?” Jika jawabannya tidak apa-apa, itu keinginan.')}
+    ${kartu('celengan', 'ungu', 'Sisihkan di awal, bukan menabung sisa', 'Begitu hasil melaut diterima, langsung pisahkan untuk tabungan, sekecil apa pun. Uang sisa di akhir bulan hampir selalu habis.', 'Contoh: hasil Rp400.000, sisihkan Rp40.000 lebih dulu. Baru sisanya untuk belanja.')}
+    ${kartu('awas', 'modal', 'Siapkan dana paceklik', 'Musim angin barat, perahu rusak, atau anggota keluarga sakit pasti datang. Dana cadangan membuat keluarga tidak perlu berutang saat itu terjadi.', 'Sasaran yang baik: cadangan sebesar 3 bulan pengeluaran rumah tangga.')}
+    ${kartu('perahu', 'biru', 'Pisahkan uang rumah dan uang melaut', 'Solar, es, dan umpan adalah modal usaha, bukan belanja rumah. Jika dicampur, keluarga tidak tahu apakah melaut sebenarnya untung.', 'Hasil melaut dikurangi modal melaut barulah pendapatan bersih keluarga.')}</div></section>
+
+  <section class="bagian lembut" id="logika"><div class="duakolom"><div><span class="lencana">Logika dasar uang</span><h2>Hitungan sederhana yang perlu diingat</h2><p class="lead">Keuangan keluarga sebenarnya hanya soal tambah dan kurang. Yang sulit adalah melakukannya dengan jujur setiap hari. Aplikasi ini menghitungkan semuanya untuk Ibu.</p>
+      <ul class="poin"><li>${ik('centang')}<span><b>Catat saat itu juga.</b> Ingatan mudah lupa, terutama untuk belanja kecil seperti rokok, pulsa, dan jajan anak.</span></li><li>${ik('centang')}<span><b>Bon juga utang.</b> Belanja ngebon di warung harus dicatat supaya tidak menumpuk diam-diam.</span></li><li>${ik('centang')}<span><b>Cicilan jangan melebihi sepertiga pemasukan.</b> Lebih dari itu, keluarga mudah terjerat gali lubang tutup lubang.</span></li><li>${ik('centang')}<span><b>Bicarakan dengan suami.</b> Keputusan uang yang dibuat berdua lebih mudah dijalankan.</span></li></ul></div>
+      <div class="kisirumus">${rumus('Pemasukan − Pengeluaran', 'Sisa uang', 'Jika hasilnya minus, ada belanja yang perlu dikurangi.')}${rumus('Hasil melaut − Modal melaut', 'Hasil bersih', 'Inilah pendapatan sebenarnya dari melaut.')}${rumus('Pemasukan − Tabungan', 'Uang belanja', 'Sisihkan dulu, baru belanjakan sisanya.')}
+        <div class="rumus bagi3"><p><b>Pembagian sederhana</b></p><div class="tigabagi"><span style="flex:6" class="teal"><b>60%</b>Kebutuhan</span><span style="flex:2" class="ungu"><b>20%</b>Tabungan &amp; cadangan</span><span style="flex:2" class="modal"><b>20%</b>Keinginan &amp; sosial</span></div><small>Angka bisa disesuaikan dengan keadaan keluarga, yang penting tabungan tidak pernah nol.</small></div></div></div></section>
+
+  <section class="bagian" id="hitung"><div class="kalkulator"><div><span class="lencana">Hitung tabungan</span><h2>Kecil-kecil lama-lama menjadi bukit</h2><p class="lead">Coba hitung berapa yang terkumpul jika Ibu menyisihkan sedikit setiap hari.</p>
+      <div class="hitisian"><label>Disisihkan per hari<div class="uang"><span>Rp</span><input id="hitHari" inputmode="numeric" data-uang value="${titik(S.hit ? S.hit.hari : 5000)}" aria-describedby="hitHasil"></div></label><label>Selama<select id="hitLama">${[3, 6, 12, 24].map(b => `<option value="${b}" ${(S.hit ? S.hit.lama : 12) === b ? 'selected' : ''}>${b} bulan</option>`).join('')}</select></label></div></div>
+      <div class="kartu hasilkartu" id="hitHasil" aria-live="polite">${hitungSisih(S.hit ? S.hit.hari : 5000, S.hit ? S.hit.lama : 12)}</div>${G.celengan}</div></section>
+
+  <section class="bagian lembut" id="cara"><div class="duakolom cara"><div><span class="lencana">Langkah mudah</span><h2>Cara mulai</h2><p class="lead">Ibu mendaftar dengan kode kelompok dari pengurus. Setelah disetujui, Ibu bisa langsung mencatat.</p><button class="btn utama besar" data-a="gerbang:daftar">${ik('tambah')}Daftar sekarang</button></div>
+      <ol class="langkah"><li><span class="ikon">${ik('orang')}</span><b>1. Daftar</b><small>Isi nama, nomor HP, dan kode kelompok.</small></li><li class="panah" aria-hidden="true">${ik('kanan')}</li><li><span class="ikon">${ik('riwayat')}</span><b>2. Catat setiap hari</b><small>Uang masuk, uang keluar, dan modal melaut.</small></li><li class="panah" aria-hidden="true">${ik('kanan')}</li><li><span class="ikon">${ik('celengan')}</span><b>3. Lihat tabungan tumbuh</b><small>Pantau target dan sisihkan sedikit demi sedikit.</small></li></ol></div></section>
+
+  <section class="bagian" id="pengingat"><span class="lencana">Pengingat untuk keluarga</span><h2>Prinsip yang kami pegang</h2>
+    <div class="kisi3">${[['Uang tidak pernah salah. Yang salah adalah catatan yang tidak ada.', 'Mencatat'], ['Hari ini sedikit, esok hari menjadi bekal anak sekolah.', 'Menabung'], ['Rezeki laut tidak bisa ditebak, tetapi pengeluaran bisa diatur.', 'Mengatur']].map(([t, k]) => `<figure class="kartu kutipan"><span class="kutipikon">${ik('kutip')}</span><blockquote>${t}</blockquote><figcaption>${k}</figcaption></figure>`).join('')}</div>
+    <div class="kartu privasi">${ik('perisai')}<div><b>Catatan Ibu milik Ibu.</b><p>Pengurus kelompok hanya melihat persentase capaian tabungan, bukan jumlah rupiah atau rincian belanja. Lembaga pendamping hanya melihat jumlah gabungan kelompok.</p></div></div></section>
+
+  <section class="ajakbawah"><div><span>Siap memulai?</span><h2>Mulai catat hari ini, keluarga lebih tenang esok hari</h2><p>Bergabung bersama ibu-ibu nelayan lain yang sudah belajar mengatur uang keluarga.</p><button class="btn kuning besar" data-a="gerbang:daftar">${ik('tambah')}Daftar sekarang</button></div>${G.laut}</section>
+  </main>
+  <footer class="depankaki"><div class="merekdepan">${G.perahu}<b>Keuangan Keluargaku</b></div><small>Aplikasi pencatatan keuangan keluarga, didampingi lembaga pendamping kelompok.</small><button class="tautan" data-a="gerbang:lupa">Lupa kata sandi</button></footer>
+  <button class="masukpojok" data-a="gerbang:masuk" aria-label="Masuk untuk anggota, pengurus, dan admin">${ik('pintu')}Masuk</button>
+</div>`;
 }
 function setelahMasuk(d) {
   S.token = d.token; S.user = d.user; S.sesiHabis = false;
@@ -663,7 +712,8 @@ const A = {
     if (r && +r.versi === 1) delete S.d[t][id]; // belum pernah ada di server
     S.rev = (S.rev || 0) + 1; simpanHp(); tutup(); gambar(); pesan('Perubahan dibatalkan.'); segarkan(true);
   }, kirimKini() { tutup(); kirim(true); }, masukLagi: bukaMasukLagi,
-  gerbang(g) { const h = $('#hp') && $('#hp').value; gerbang = g; gambar(); if (h && $('#hp')) $('#hp').value = h; },
+  gerbang(g) { const h = $('#hp') && $('#hp').value; gerbang = g; gambar(); window.scrollTo(0, 0); if (h && $('#hp')) $('#hp').value = h; const f = $('.gerbang form input'); if (f && g !== 'awal') f.focus({ preventScroll: true }); },
+  gulir(id) { const x = document.getElementById(id); if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
   gelap() { S.menuP = false; const g = document.documentElement.dataset.theme !== 'dark'; document.documentElement.dataset.theme = g ? 'dark' : 'light'; ls.set('tema', g ? 'dark' : 'light'); gambar(); },
   muatUlang: () => segarkan(true), privasi: () => buka('Penjelasan privasi', PRIVASI + '<button class="btn utama" data-a="tutup">Mengerti</button>'),
   sandi: () => buka('Ganti kata sandi', `<label>Kata sandi lama<input name="lama" type="password" autocomplete="current-password"></label><label>Kata sandi baru, minimal 8 huruf atau angka<input name="baru" type="password" autocomplete="new-password"></label>${LIHAT}${aksi('Simpan')}`, 'gantiSandi'),
@@ -671,7 +721,7 @@ const A = {
     const n = S.antre.length;
     tanya('Keluar dari aplikasi?', n ? `<b>${n} catatan belum terkirim dan akan hilang.</b> Sebaiknya cari sinyal dan tekan Kirim sekarang dulu.` : 'Data di HP ini dihapus. Catatan Ibu tetap aman di server, tetapi perlu sinyal untuk masuk lagi.', n ? 'Keluar dan buang catatan itu' : 'Ya, keluar', () => {
       panggil('keluar').catch(() => {}); ls.del('data_' + S.user.id); ls.del('sesi'); tutup();
-      Object.assign(S, { token: '', user: null, d: kosong(), antre: [], meta: {}, kel: null, adm: null, sesiHabis: false }); gerbang = 'masuk'; gambar();
+      Object.assign(S, { token: '', user: null, d: kosong(), antre: [], meta: {}, kel: null, adm: null, sesiHabis: false }); gerbang = 'awal'; gambar();
     });
   },
   async setuju(id, ya) {
@@ -726,6 +776,7 @@ document.addEventListener('input', ev => {
   const t = ev.target;
   if (t.dataset.uang !== undefined) { const n = angka(t.value); t.value = n ? titik(n) : ''; }
   if (t.id === 'cariAtas') S.qAtas = t.value;
+  if (t.id === 'hitHari') { S.hit = { hari: Math.min(angka(t.value) || 0, 10000000), lama: (S.hit && S.hit.lama) || 12 }; const h = $('#hitHasil'); if (h) h.innerHTML = hitungSisih(S.hit.hari, S.hit.lama); }
   if (t.id === 'cari' || t.id === 'cariOrang') { clearTimeout(jamCari); jamCari = setTimeout(() => { if (t.id === 'cari') S.saring.cari = t.value; else S.cariOrang = t.value; S.saring.batas = 40; gambar(); }, 220); }
 });
 document.addEventListener('change', ev => {
@@ -734,6 +785,7 @@ document.addEventListener('change', ev => {
   if (t.dataset.lihat !== undefined) t.form.querySelectorAll('[name=sandi],[name=lama],[name=baru]').forEach(x => { x.type = t.checked ? 'text' : 'password'; });
   if (t.id === 'dari' || t.id === 'sampai') { S.saring[t.id] = t.value; gambar(); }
   if (t.id === 'rentang') { S.rentang = +t.value; gambar(); }
+  if (t.id === 'hitLama') { S.hit = { hari: (S.hit ? S.hit.hari : 5000), lama: +t.value }; const h = $('#hitHasil'); if (h) h.innerHTML = hitungSisih(S.hit.hari, S.hit.lama); }
   if (t.id === 'urut') { S.urut = t.value; gambar(); } if (t.id === 'kelOrang') { S.kelOrang = t.value; gambar(); }
 });
 // Saat sinyal kembali, beri jeda acak supaya HP sedesa tidak mengirim serentak
