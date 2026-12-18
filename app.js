@@ -17,7 +17,7 @@ const IKON = {
   centang: '<path d="M5 13l4 4L19 7"/>', awas: '<path d="M12 4l9 16H3zM12 10v4M12 17v.01"/>', kiri: '<path d="M15 5l-7 7 7 7"/>', kanan: '<path d="M9 5l7 7-7 7"/>', bulan: '<path d="M20 14A8 8 0 0110 4a8 8 0 1010 10z"/>', cetak: '<path d="M7 8V3h10v5M5 8h14v9h-3v4H8v-4H5zM8 14h8"/>', kunci: '<path d="M5 11h14v10H5zM8 11V7a4 4 0 018 0v4"/>',
   pintu: '<path d="M14 4H5v16h9M10 12h11M17 8l4 4-4 4"/>', pensil: '<path d="M4 20l1-5L16 4l4 4L9 19z"/>', hapus: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>', perisai: '<path d="M12 3l8 3v6c0 5-3 8-8 9-5-1-8-4-8-9V6zM9 12l2 2 4-4"/>', titik: '<circle cx="12" cy="12" r="1"/><circle cx="6" cy="12" r="1"/><circle cx="18" cy="12" r="1"/>'
 };
-Object.assign(IKON, { lonceng: '<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 20.500a2 2 0 004 0"/>', kaca: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', bawah: '<path d="M6 9l6 6 6-6"/>' });
+Object.assign(IKON, { arisan: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.500"/><path d="M12 3v6.500M12 14.500V21M3 12h6.500M14.500 12H21"/>', kalender: '<path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/>', lonceng: '<path d="M6 16v-5a6 6 0 0112 0v5l2 2H4zM10 20.500a2 2 0 004 0"/>', kaca: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>', bawah: '<path d="M6 9l6 6 6-6"/>' });
 const ik = n => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IKON[n] || IKON.titik}</svg>`;
 const G = {
   perahu: '<svg class="g" viewBox="0 0 120 84" aria-hidden="true"><path d="M58 8v46" stroke="#12343b" stroke-width="3"/><path d="M61 10c16 10 24 24 25 38H61z" fill="#f5b83d"/><path d="M55 16c-12 9-19 20-21 32h21z" fill="#fff" stroke="#0f766e" stroke-width="2"/><path d="M18 54h84c-3 12-10 18-20 18H36c-9 0-15-6-18-18z" fill="#0f766e"/><path d="M22 60h76" stroke="#dcf2ec" stroke-width="3"/><path d="M2 74q10-7 20 0t20 0 20 0 20 0 20 0 16 0" fill="none" stroke="#3fa79c" stroke-width="4" stroke-linecap="round"/></svg>',
@@ -234,12 +234,12 @@ function kejadian() {
 
 // ── Kerangka halaman ────────────────────────────────────────
 const MENU = {
-  anggota: [['beranda', 'Beranda', 'rumah'], ['riwayat', 'Riwayat', 'riwayat'], ['catat', 'Catat', 'tambah'], ['tabungan', 'Tabungan', 'celengan'], ['lainnya', 'Lainnya', 'menu', 1], ['utang', 'Utang', 'utang', 2], ['laporan', 'Laporan', 'grafik', 2], ['profil', 'Profil', 'orang', 2]],
-  pengurus: [['kelompok', 'Kelompok', 'kelompok'], ['beranda', 'Beranda', 'rumah'], ['catat', 'Catat', 'tambah'], ['tabungan', 'Tabungan', 'celengan'], ['lainnya', 'Lainnya', 'menu', 1], ['riwayat', 'Riwayat', 'riwayat', 2], ['utang', 'Utang', 'utang', 2], ['laporan', 'Laporan', 'grafik', 2], ['profil', 'Profil', 'orang', 2]],
+  anggota: [['beranda', 'Beranda', 'rumah'], ['riwayat', 'Riwayat', 'riwayat'], ['catat', 'Catat', 'tambah'], ['tabungan', 'Tabungan', 'celengan'], ['lainnya', 'Lainnya', 'menu', 1], ['utang', 'Utang', 'utang', 2], ['arisan', 'Arisan', 'arisan', 2], ['laporan', 'Laporan', 'grafik', 2], ['profil', 'Profil', 'orang', 2]],
+  pengurus: [['kelompok', 'Kelompok', 'kelompok'], ['beranda', 'Beranda', 'rumah'], ['catat', 'Catat', 'tambah'], ['tabungan', 'Tabungan', 'celengan'], ['lainnya', 'Lainnya', 'menu', 1], ['riwayat', 'Riwayat', 'riwayat', 2], ['utang', 'Utang', 'utang', 2], ['arisan', 'Arisan', 'arisan', 2], ['laporan', 'Laporan', 'grafik', 2], ['profil', 'Profil', 'orang', 2]],
   admin: [['ringkasan', 'Ringkasan', 'grafik'], ['akelompok', 'Kelompok', 'perahu'], ['pengguna', 'Pengguna', 'kelompok'], ['amotivasi', 'Motivasi', 'kutip'], ['profil', 'Pengaturan', 'setelan']],
   platform: [['plembaga', 'Lembaga', 'perisai'], ['amotivasi', 'Motivasi umum', 'kutip'], ['profil', 'Pengaturan', 'setelan']]
 };
-const JUDUL = { beranda: 'Keuangan keluarga', riwayat: 'Riwayat catatan', tabungan: 'Tabungan keluarga', lainnya: 'Menu lainnya', utang: 'Utang dan bon', laporan: 'Laporan tahunan', profil: 'Profil', kelompok: 'Dasbor kelompok', ringkasan: 'Ringkasan lembaga', akelompok: 'Wilayah dan kelompok', plembaga: 'Lembaga yang bergabung', pengguna: 'Kelola pengguna', amotivasi: 'Kata motivasi' };
+const JUDUL = { beranda: 'Keuangan keluarga', riwayat: 'Riwayat catatan', tabungan: 'Tabungan keluarga', lainnya: 'Menu lainnya', utang: 'Utang dan bon', laporan: 'Laporan tahunan', profil: 'Profil', kelompok: 'Dasbor kelompok', ringkasan: 'Ringkasan lembaga', akelompok: 'Wilayah dan kelompok', plembaga: 'Lembaga yang bergabung', arisan: 'Arisan kelompok', pengguna: 'Kelola pengguna', amotivasi: 'Kata motivasi' };
 
 function statusHtml() {
   if (!pencatat()) return '';
@@ -276,6 +276,7 @@ function gambar() {
   const app = $('#app');
   if (document.activeElement.closest('main [data-f=lembaga]')) return; // sedang mengetik, jangan digambar ulang
   if (!S.user || S.user.wajib_ganti) { app.className = ''; if (!app.querySelector('.gerbang') || app.dataset.g !== gerbang) { app.innerHTML = halGerbang(); app.dataset.g = gerbang; } return; }
+  if (S.memutar) return;
   const u = S.user, aktif = ['cari', 'cariOrang', 'dari', 'sampai', 'urut', 'kelOrang', 'rentang', 'cariAtas'].includes(document.activeElement.id) ? document.activeElement : null, pos = aktif && [aktif.id, aktif.selectionStart];
   const menu = MENU[u.peran], induk = menu.some(m => m[0] === S.hal && m[3] === 2);
   app.className = 'masuk'; app.dataset.g = '';
@@ -299,7 +300,7 @@ function sapa() {
   return `<div class="sapa"><div><h1>${b ? salam() + ', ' + e(sapaan(u.nama)) + '!' : JUDUL[S.hal]}</h1><p>${e(sub)}</p></div>${b ? pilihBulan('kecil') : ''}</div>`;
 }
 const salam = () => { const j = new Date().getHours(); return 'Selamat ' + (j < 11 ? 'pagi' : j < 15 ? 'siang' : j < 18 ? 'sore' : 'malam'); };
-function ke(h) { S.hal = h; S.menuP = false; S.saring.batas = 40; gambar(); window.scrollTo(0, 0); const a = $('main'); if (a) { a.tabIndex = -1; a.style.outline = 'none'; a.focus({ preventScroll: true }); } if (['kelompok', 'ringkasan', 'akelompok', 'pengguna', 'amotivasi', 'plembaga'].includes(h)) segarkan(); }
+function ke(h) { S.hal = h; S.menuP = false; if (h === 'arisan') muatArisan(); S.saring.batas = 40; gambar(); window.scrollTo(0, 0); const a = $('main'); if (a) { a.tabIndex = -1; a.style.outline = 'none'; a.focus({ preventScroll: true }); } if (['kelompok', 'ringkasan', 'akelompok', 'pengguna', 'amotivasi', 'plembaga'].includes(h)) segarkan(); }
 
 // ── Bagian yang dipakai berulang ────────────────────────────
 const batang = (p, motif) => `<div class="batang" role="img" aria-label="${p} persen"><i class="${motif ? 'motif' : ''} ${p ? '' : 'nol'}" style="width:${p}%"></i></div>`;
@@ -364,8 +365,82 @@ function tabelRiwayat(h) {
   return `<table class="riwayat"><thead><tr><th>Tanggal</th><th>Catatan</th><th>Jenis</th><th class="kanan">Jumlah</th><th>Status</th><th class="kanan">Tindakan</th></tr></thead><tbody>${h.map(x => `<tr><td>${namaTgl(x.tgl)}<span class="hphanya"> · ${JENIS[x.jenis][0]}</span></td><td><div class="baris" style="flex-wrap:nowrap"><span class="ikon ${x.jenis === 'modal' ? 'modal' : x.jenis === 'keluar' ? 'keluar' : ''}">${ik(x.ikon)}</span><span><b>${x.judul}</b>${x.ket ? `<br><small>${e(x.ket)}</small>` : ''}</span></div></td><td>${x.st ? `<span class="sempitsaja">${lencanaStatus(x.st)}</span>` : ''}<span class="jns">${JENIS[x.jenis][0]}</span></td><td class="kanan angka ${x.arah > 0 ? 'masukan' : 'keluaran'}">${x.arah > 0 ? '+' : x.arah < 0 ? '−' : ''}${rp(x.jml)}${x.bon ? '<br><small>Bon</small>' : ''}</td><td>${lencanaStatus(x.st)}</td><td class="kanan"><button class="btn kecilkan" data-a="buka:${x.t}:${x.id}" aria-label="Buka ${x.judul} ${rp(x.jml)}">${ik('pensil')}Buka</button></td></tr>`).join('')}</tbody></table>`;
 }
 
+// ── Arisan ──────────────────────────────────────────────────
+const PERIODE = { mingguan: 'Setiap minggu', duaminggu: 'Setiap 2 minggu', bulanan: 'Setiap bulan' };
+const ST_BAYAR = { lunas: ['Lunas', '', 'centang'], telat: ['Telat bayar', 'kuning', 'awas'], belum: ['Belum bayar', 'abu', 'uang'], lewat: ['Belum bayar, lewat jadwal', 'merah', 'awas'] };
+const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+const tglPanjang = t => { if (!t) return '-'; const [y, m, d] = t.split('-').map(Number); return `${HARI[new Date(y, m - 1, d).getDay()]}, ${d} ${BLN[m - 1]} ${y}`; };
+const selisihHari = (a, b) => Math.round((Date.UTC(...b.split('-').map((x, i) => i === 1 ? x - 1 : +x)) - Date.UTC(...a.split('-').map((x, i) => i === 1 ? x - 1 : +x))) / 864e5);
+async function muatArisan() {
+  if (!S.user || !pencatat()) return;
+  if (!S.ars) S.ars = ls.get('ars_' + S.user.id);
+  try { const r = await panggil('arisanData'); S.ars = r.data; S.arsGagal = false; ls.set('ars_' + S.user.id, r.data); } catch (g) { S.arsGagal = true; }
+  if (S.hal === 'arisan') gambar();
+}
+const WARNA_RODA = [['#d4f1ea', '#0b5c56'], ['#fff0cc', '#6b4700'], ['#ebe5fd', '#4a2fb8'], ['#e1ecfc', '#1a4f9c'], ['#fde4e2', '#8c1d18'], ['#dff3d8', '#2f5f1c']];
+function rodaHtml(k, rot) {
+  const n = Math.max(k.length, 1), sudut = 360 / n, R = 150, fs = n <= 6 ? 15 : n <= 12 ? 13 : n <= 20 ? 11 : 9.5, maks = n <= 12 ? 16 : 12;
+  const titik = d => { const r = (d - 90) * Math.PI / 180; return [(R * Math.cos(r)).toFixed(2), (R * Math.sin(r)).toFixed(2)]; };
+  const juring = k.length ? k.map((p, i) => { const [x1, y1] = titik(i * sudut), [x2, y2] = titik((i + 1) * sudut), w = WARNA_RODA[i % WARNA_RODA.length], nm = p.nama.length > maks ? p.nama.slice(0, maks - 1) + '…' : p.nama;
+    return `<g>${n === 1 ? `<circle r="${R}" fill="${w[0]}"/>` : `<path d="M0 0L${x1} ${y1}A${R} ${R} 0 ${sudut > 180 ? 1 : 0} 1 ${x2} ${y2}Z" fill="${w[0]}" stroke="#fff" stroke-width="2"/>`}<text transform="rotate(${(i + .5) * sudut - 90})" x="${R - 14}" y="${fs * .35}" text-anchor="end" font-size="${fs}" fill="${w[1]}" font-weight="700">${e(nm)}</text></g>`; }).join('')
+    : `<circle r="${R}" fill="var(--batang)"/><text y="5" text-anchor="middle" font-size="14" fill="var(--samar)">Belum ada peserta yang bisa diundi</text>`;
+  return `<div class="roda"><span class="jarum" aria-hidden="true"></span><svg viewBox="-160 -160 320 320" role="img" aria-label="Roda undian berisi ${k.length} nama: ${e(k.map(p => p.nama).join(', '))}"><circle r="158" class="bingkai"/><g id="rodaPutar" style="transform:rotate(${rot || 0}deg)">${juring}</g><circle r="34" class="poros"/></svg></div>`;
+}
+function kalenderHtml(bln, tanda) {
+  const [y, m] = bln.split('-').map(Number), awal = new Date(y, m - 1, 1).getDay(), jml = new Date(y, m, 0).getDate(), hari = S.ars.hariIni, sel = [];
+  for (let i = 0; i < awal; i++) sel.push('<span></span>');
+  for (let d = 1; d <= jml; d++) { const t = `${bln}-${dua(d)}`, x = tanda[t]; sel.push(`<span class="${x ? 'tanda ' + x[0] : ''} ${t === hari ? 'kini' : ''}" ${x ? `title="${e(x[1])}"` : ''}>${d}${x ? `<i class="sr">, ${e(x[1])}</i>` : ''}</span>`); }
+  return `<div class="kal"><div class="bulan kecil"><button class="btn" data-a="arsBln:-1" aria-label="Bulan sebelumnya">${ik('kiri')}</button><h3>${namaBulan(bln)}</h3><button class="btn" data-a="arsBln:1" aria-label="Bulan berikutnya">${ik('kanan')}</button></div>
+    <div class="kalgrid">${['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'].map(h => `<b>${h}</b>`).join('')}${sel.join('')}</div>
+    <div class="kunci"><span><i class="kt selesai"></i>Sudah diundi</span><span><i class="kt berikut"></i>Undian berikutnya</span><span><i class="kt jadwal"></i>Jadwal undian</span></div></div>`;
+}
+function aturanHtml(a, n) {
+  const at = [`Iuran <b>${rp(a.iuran)}</b> ${PERIODE[a.periode].toLowerCase()}, dibayar paling lambat pada tanggal undian.`, 'Pembayaran sesudah tanggal undian dicatat sebagai <b>telat</b>.', 'Peserta yang sudah menang tidak ikut diundi lagi, tetapi tetap membayar iuran sampai putaran terakhir.',
+    a.syarat_lunas ? 'Hanya peserta yang sudah membayar putaran itu yang ikut diundi.' : 'Semua peserta yang belum menang ikut diundi, walaupun belum membayar.',
+    `Pemenang menerima <b>${rp(a.iuran * Math.max(n, 1))}</b> (iuran × ${n || 'jumlah'} peserta).`, 'Undian diputar pengurus mulai tanggal jadwal. Nama dipilih acak oleh server, langsung tersimpan, dan tidak bisa diulang.'];
+  return `<section class="kartu"><h2>Aturan arisan</h2><ol class="aturan">${at.map(x => `<li>${x}</li>`).join('')}</ol>${a.aturan ? `<p class="info">${ik('kutip')}<span><b>Kesepakatan kelompok:</b> ${e(a.aturan)}</span></p>` : ''}<small>Aplikasi hanya mencatat. Uang arisan dikumpulkan dan diserahkan langsung oleh pengurus.</small></section>`;
+}
+function halArisan() {
+  const d = S.ars, peng = S.user.peran === 'pengurus';
+  if (!d) return `<p class="muat">${online() ? 'Memuat arisan…' : 'Halaman arisan perlu sinyal saat pertama dibuka.'}</p>`;
+  const gagal = S.arsGagal ? `<p class="info kuning">${ik('awanmati')}Tanpa sinyal. Yang tampil adalah data terakhir yang tersimpan di HP.</p>` : '';
+  if (!d.ada) return `${gagal}<section class="kartu">${kosongHtml('kelompok', 'Belum ada arisan di kelompok ini.' + (peng ? ' Buat arisan, lalu ajak anggota ikut.' : ' Pengurus kelompok bisa membuatnya.'), peng ? `<button class="btn utama" data-a="arsAtur">${ik('tambah')}Buat arisan</button>` : '')}</section>`;
+  const a = d.arisan, n = d.peserta.length, kini = d.kini, j = kini ? d.jadwal[kini - 1] : null;
+  if (a.status === 'persiapan') return `${gagal}<section class="kartu saldo arisanatas"><small>Persiapan arisan</small><p class="besar">${e(a.nama)}</p><small>${rp(a.iuran)} · ${PERIODE[a.periode]} · undian pertama ${tglPanjang(a.mulai)}</small>${G.laut}</section>
+    ${peng ? '' : `<section class="kartu"><div class="baris antara"><div><h2>${d.ikut ? 'Ibu sudah terdaftar' : 'Mau ikut arisan ini?'}</h2><small>${d.ikut ? 'Tunggu pengurus memulai arisan.' : 'Pendaftaran ditutup saat pengurus memulai arisan.'}</small></div>${d.ikut ? `<button class="btn" data-a="arsIkut:0">Batal ikut</button>` : `<button class="btn utama" data-a="arsIkut:1">${ik('tambah')}Ikut arisan</button>`}</div></section>`}
+    <section class="kartu"><div class="baris antara judul"><h2>Peserta</h2><span class="lencana">${n} orang</span></div>
+      ${peng ? `<ul class="daftarikut">${d.anggota.map(p => `<li><span>${e(p.nama)}</span>${p.ikut ? `<button class="btn kecilkan" data-a="arsPeserta:${p.id}:0" aria-label="Keluarkan ${e(p.nama)}">${ik('centang')}Ikut</button>` : `<button class="btn kecilkan polos2" data-a="arsPeserta:${p.id}:1" aria-label="Ikutkan ${e(p.nama)}">${ik('tambah')}Ikutkan</button>`}</li>`).join('')}</ul>`
+      : n ? `<ul class="nama">${d.peserta.map(p => `<li>${e(p.nama)}</li>`).join('')}</ul>` : '<p>Belum ada peserta.</p>'}</section>
+    ${aturanHtml(a, n)}
+    ${peng ? `<div class="baris"><button class="btn utama" data-a="arsMulai" ${n < 2 ? 'disabled' : ''}>${ik('arisan')}Mulai arisan</button><button class="btn" data-a="arsAtur">${ik('pensil')}Ubah pengaturan</button><button class="btn bahaya" data-a="arsBatal">Batalkan arisan</button></div>${n < 2 ? '<small>Arisan bisa dimulai setelah ada paling sedikit 2 peserta.</small>' : ''}` : ''}`;
+
+  const hadiah = a.iuran * n, kp = S.arsK && S.arsK <= n ? S.arsK : kini || n, sudah = d.peserta.filter(p => p.bayar[kp].tanggal).length;
+  const tunggu = j ? selisihHari(d.hariIni, j.tanggal) : 0, terakhir = [...d.jadwal].reverse().find(x => x.pemenang);
+  const tanda = {}; d.jadwal.forEach(x => { tanda[x.tanggal] = x.pemenang ? ['selesai', `Putaran ${x.k}: ${x.pemenang}`] : x.k === kini ? ['berikut', `Undian putaran ${x.k}`] : ['jadwal', `Undian putaran ${x.k}`]; });
+  if (!S.arsBln) S.arsBln = (j ? j.tanggal : d.hariIni).slice(0, 7);
+  const sayaBayar = d.peserta.find(p => p.id === d.saya), stSaya = sayaBayar && kini ? sayaBayar.bayar[kini] : null;
+  return `${gagal}<div class="statkartu">${kpi('uang', 'teal', 'Iuran per putaran', rp(a.iuran), PERIODE[a.periode])}${kpi('celengan', 'ungu', 'Diterima pemenang', rp(hadiah), `${n} peserta × ${rp(a.iuran)}`)}${kpi('arisan', 'biru', 'Putaran', a.status === 'selesai' ? 'Selesai' : `${kini} dari ${n}`, a.status === 'selesai' ? 'Semua peserta sudah menang' : tglPanjang(j.tanggal))}${kpi('centang', 'modal', 'Sudah bayar putaran ' + kp, `${sudah} dari ${n}`, `Terkumpul ${rp(sudah * a.iuran)}`)}</div>
+    ${terakhir ? `<p class="info kuning menang">${ik('celengan')}<span>Pemenang putaran ${terakhir.k}: <b>${e(terakhir.pemenang)}</b> · ${tglPanjang(terakhir.tanggal)}</span></p>` : ''}
+    <div class="dasbor arisan2">
+      <section class="kartu a-roda"><div class="baris antara judul"><h2>${a.status === 'selesai' ? 'Undian selesai' : 'Undian putaran ' + kini}</h2>${j ? `<span class="lencana ${tunggu > 0 ? 'abu' : 'kuning'}">${tunggu > 0 ? tunggu + ' hari lagi' : tunggu === 0 ? 'Hari ini' : 'Sudah waktunya'}</span>` : ''}</div>
+        ${a.status === 'selesai' ? kosongHtml('celengan', 'Semua putaran sudah diundi. Terima kasih sudah tertib membayar!', peng ? `<button class="btn utama" data-a="arsAtur">${ik('tambah')}Buat arisan baru</button>` : '') : `${rodaHtml(d.kandidat, S.arsRot)}
+        <p class="tengah"><b>${d.kandidat.length} nama</b> ikut diundi${a.syarat_lunas ? ' (yang sudah bayar dan belum menang)' : ' (yang belum menang)'}.</p>
+        ${peng ? `<button class="btn utama besar putar" data-a="putar" ${d.bolehUndi && online() ? '' : 'disabled'}>${ik('arisan')}Putar undian</button>${d.bolehUndi ? '' : `<p class="info">${ik('kalender')}<span>${e(d.alasan)}</span></p>`}` : `<p class="info">${ik('kalender')}<span>Undian diputar oleh pengurus pada ${tglPanjang(j.tanggal)}. ${e(d.alasan || 'Buka halaman ini lagi untuk melihat pemenangnya.')}</span></p>`}`}
+        ${stSaya ? `<p class="info ${stSaya.status === 'lunas' ? '' : stSaya.status === 'belum' ? '' : 'kuning'}">${ik(ST_BAYAR[stSaya.status][2])}<span>Iuran Ibu putaran ${kini}: <b>${ST_BAYAR[stSaya.status][0]}</b>${stSaya.tanggal ? ' · ' + tglPanjang(stSaya.tanggal) : ''}</span></p>` : ''}</section>
+      <section class="kartu a-kal"><h2>Jadwal undian</h2>${kalenderHtml(S.arsBln, tanda)}</section>
+      <section class="kartu a-tabel"><div class="baris antara judul"><h2>Status bayar</h2></div>
+        <div class="pil" role="group" aria-label="Pilih putaran">${d.jadwal.map(x => `<button data-a="arsK:${x.k}" aria-pressed="${x.k === kp}">Putaran ${x.k}</button>`).join('')}</div>
+        <small>Jadwal putaran ${kp}: ${tglPanjang(d.jadwal[kp - 1].tanggal)}</small>
+        <ul class="bayarlist">${d.peserta.map(p => { const b = p.bayar[kp], st = ST_BAYAR[b.status]; return `<li><span class="avatar kecil2">${e(inisial(p.nama))}</span><span class="nm"><b>${e(p.nama)}</b>${p.menang ? `<small>Menang putaran ${p.menang}</small>` : ''}</span><span class="lencana ${st[1]}">${ik(st[2])}${st[0]}</span><small class="angka tg">${b.tanggal ? tglPendek(b.tanggal) : ''}</small>${peng ? (b.tanggal ? `<button class="btn kecilkan" data-a="arsBayarBatal:${p.id}:${kp}" aria-label="Batalkan pembayaran ${e(p.nama)}">Batalkan</button>` : `<button class="btn kecilkan utama" data-a="arsBayar:${p.id}:${kp}" aria-label="Catat ${e(p.nama)} sudah bayar">${ik('centang')}Sudah bayar</button>`) : ''}</li>`; }).join('')}</ul></section>
+      <div class="a-kanan kisi"><section class="kartu"><h2>Pemenang setiap putaran</h2><ol class="garis-waktu">${d.jadwal.map(x => `<li class="${x.pemenang ? 'selesai' : x.k === kini ? 'berikut' : ''}"><span class="no">${x.k}</span><div><b>${x.pemenang ? e(x.pemenang) : x.k === kini ? 'Undian berikutnya' : 'Belum diundi'}</b><small>${tglPanjang(x.tanggal)}</small></div></li>`).join('')}</ol></section>
+        ${aturanHtml(a, n)}${peng && a.status === 'berjalan' ? `<button class="btn" data-a="arsAtur">${ik('pensil')}Ubah kesepakatan kelompok</button>` : ''}</div>
+    </div>`;
+}
+const tglPendek = t => { const [y, m, d] = t.split('-').map(Number); return `${d} ${BLP[m - 1]}`; };
+
 // ── Halaman ─────────────────────────────────────────────────
 const HAL = {
+  arisan: () => halArisan(),
   beranda() {
     const uang = sisaUang(), r = ringkas(S.bulan), bl = geserBulan(S.bulan, -1), lalu = ringkas(bl), t = daftarTarget(), h = kejadian(), ada = semua('Catatan').some(c => c.jenis === 'saldo');
     const n = S.rentang || 6, deret = [...Array(n)].map((_, i) => { const b = geserBulan(S.bulan, i - n + 1); return { nama: BLP[+b.slice(5) - 1], ...ringkas(b) }; });
@@ -666,6 +741,8 @@ const FORM = {
   async akunBaru(d) { const r = await panggil('buatAkun', d); bukaSandi(r.data); segarkan(); },
   async akun(d) { const r = await panggil('ubahAkun', { ...d, id: F.id }); tutup(); await segarkan(); pesan(r.message); },
   async motiv(d) { const r = await panggil('simpanMotivasi', { ...d, id: F.id }); tutup(); await segarkan(); pesan(r.message); },
+  async arsAtur(d) { const r = await panggil('arisanSimpan', { ...d, jumlah: angka(d.jumlah || ''), syarat_lunas: d.syarat_lunas === 'on' }); tutup(); pesan(r.message); await muatArisan(); },
+  async arsBayar(d) { const r = await panggil('arisanBayar', { pengguna_id: F.id, putaran: +F.k, lunas: true, tanggal: d.tanggal }); tutup(); pesan(r.message); await muatArisan(); },
   async aWilayah(d) { const r = await panggil('simpanWilayah', { ...d, id: F.id }); tutup(); await segarkan(); pesan(r.message); },
   async pLembaga(d) { const baru = !F.id, r = await panggil('simpanLembagaP', { ...d, id: F.id }); tutup(); await segarkan(); pesan(r.message); if (baru && r.data && r.data.id) A.pAdminBaru(r.data.id); },
   async pAdminBaru(d) { const r = await panggil('buatAdminLembaga', { ...d, lembaga_id: F.lid }); bukaSandi(r.data); segarkan(); },
@@ -697,6 +774,40 @@ const A = {
   bulan(n) { S.bulan = geserBulan(S.bulan, +n); gambar(); }, tahun(n) { S.tahun = String(+S.tahun + +n); gambar(); },
   lonceng() { const d = pemberitahuan(); buka('Pemberitahuan', d.length ? `<ul class="daftarmenu">${d.map(([i, k, t, a]) => `<li><button data-a="${a}"><span class="ikon ${k}">${ik(i)}</span><span>${t}</span>${ik('kanan')}</button></li>`).join('')}</ul>` : kosongHtml('celengan', 'Tidak ada pemberitahuan. Semua beres.')); },
   pbKe(h) { tutup(); ke(h); },
+  arsBln(n) { S.arsBln = geserBulan(S.arsBln, +n); gambar(); },
+  arsK(k) { S.arsK = +k; gambar(); },
+  async arsJalan(aksi, data) { if (dlg().open) tutup(); if (!online()) { pesan('Perlu sinyal untuk mengubah arisan.', true); return; } try { const r = await panggil(aksi, data); pesan(r.message); await muatArisan(); return r; } catch (g) { pesan(g.message, true); } },
+  arsIkut(v) { A.arsJalan('arisanIkut', { ikut: v === '1' }); },
+  arsPeserta(id, v) { A.arsJalan('arisanPeserta', { pengguna_id: id, ikut: v === '1' }); },
+  arsMulai() { const n = S.ars.peserta.length; tanya('Mulai arisan sekarang?', `Peserta dikunci (${n} orang) dan jadwal undian mulai berlaku. Pengaturan iuran dan jadwal tidak bisa diubah lagi.`, 'Ya, mulai', () => A.arsJalan('arisanMulai', {})); },
+  arsBatal() { tanya('Batalkan arisan ini?', 'Pendaftaran peserta untuk arisan ini dihapus.', 'Ya, batalkan', () => A.arsJalan('arisanBatal', {})); },
+  arsAtur() {
+    const d = S.ars, a = d && d.ada && d.arisan.status !== 'selesai' ? d.arisan : null, jalan = a && a.status === 'berjalan'; F = {};
+    buka(jalan ? 'Kesepakatan kelompok' : a ? 'Ubah pengaturan arisan' : 'Buat arisan', jalan ? `<label>Kesepakatan tambahan, boleh kosong<textarea name="aturan" maxlength="600" placeholder="Contoh: iuran dibayar di rumah Bu Ketua setiap Sabtu sore.">${e(a.aturan)}</textarea></label>${aksi('Simpan')}`
+      : `<label>Nama arisan<input name="nama" maxlength="60" value="${e(a ? a.nama : 'Arisan ' + (S.user.kelompok || 'kelompok'))}"></label><label>Iuran setiap putaran<div class="uang"><span>Rp</span><input name="jumlah" inputmode="numeric" data-uang value="${a ? titik(a.iuran) : ''}" placeholder="50.000"></div></label>
+      <label>Jadwal undian<select name="periode">${opsi(PERIODE, a ? a.periode : 'bulanan')}</select></label><label>Tanggal undian pertama<input name="mulai" type="date" value="${a ? a.mulai : hariIni()}"></label>
+      <label class="centang"><input type="checkbox" name="syarat_lunas" ${!a || a.syarat_lunas ? 'checked' : ''}><span>Hanya peserta yang sudah membayar yang ikut diundi</span></label>
+      <label>Kesepakatan tambahan, boleh kosong<textarea name="aturan" maxlength="600" placeholder="Contoh: yang telat bayar lebih dari 3 hari dikenakan denda Rp5.000.">${e(a ? a.aturan : '')}</textarea></label>${aksi(a ? 'Simpan' : 'Buat arisan')}`, 'arsAtur');
+  },
+  arsBayar(id, k) { const p = S.ars.peserta.find(x => x.id === id), j = S.ars.jadwal[k - 1]; F = { id, k }; buka('Catat pembayaran', `<p><b>${e(p.nama)}</b> · putaran ${k} · jadwal ${tglPanjang(j.tanggal)}</p><label>Tanggal bayar<input name="tanggal" type="date" value="${hariIni()}" max="${hariIni()}"></label><small>Jika tanggal bayar sesudah ${tglPanjang(j.tanggal)}, dicatat sebagai telat.</small>${aksi('Simpan')}`, 'arsBayar'); },
+  arsBayarBatal(id, k) { const p = S.ars.peserta.find(x => x.id === id); tanya('Batalkan pembayaran?', `Pembayaran ${e(p.nama)} untuk putaran ${k} akan dihapus dari catatan.`, 'Ya, batalkan', () => A.arsJalan('arisanBayar', { pengguna_id: id, putaran: +k, lunas: false })); },
+  putar() {
+    const d = S.ars; if (!online()) { pesan('Undian perlu sinyal.', true); return; }
+    tanya(`Putar undian putaran ${d.kini}?`, `Ada ${d.kandidat.length} nama di roda. Pemenang dipilih acak oleh server, langsung tersimpan, dan tidak bisa diulang.`, 'Ya, putar sekarang', async () => {
+      tutup(); let r; try { r = await panggil('arisanUndi', { putaran: d.kini }); } catch (g) { pesan(g.message, true); muatArisan(); return; }
+      const k = r.data.kandidat, i = Math.max(0, k.findIndex(x => x.id === r.data.pemenang.id)), n = k.length, sudut = 360 / n;
+      if (k.length !== d.kandidat.length || k.some((x, j) => x.id !== (d.kandidat[j] || {}).id)) { d.kandidat = k; S.arsRot = 0; gambar(); }
+      const target = 360 * 6 + (360 - (i + .5) * sudut) + (Math.random() - .5) * sudut * .6, g = $('#rodaPutar'), lama = matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 6200;
+      const rd = $('.roda'); if (rd) rd.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      S.memutar = true; const tb = $('.putar'); if (tb) tb.disabled = true;
+      if (g) { g.style.transition = `transform ${lama}ms cubic-bezier(.12,.62,.08,1)`; requestAnimationFrame(() => { g.style.transform = `rotate(${target}deg)`; }); }
+      setTimeout(() => {
+        S.memutar = false; S.arsRot = 0;
+        buka(`Pemenang putaran ${r.data.putaran}`, `<div class="pemenang"><div class="konfeti" aria-hidden="true">${Array.from({ length: 24 }, (_, j) => `<i style="--x:${(j * 37) % 100}%;--t:${(j % 6) * .12}s;--w:${['#0f766e', '#f5b83d', '#6a4ce2', '#257de0', '#f47230'][j % 5]}"></i>`).join('')}</div>${G.celengan}<p>Selamat kepada</p><p class="nama-menang">${e(r.data.pemenang.nama)}</p><p>Menerima <b>${rp(r.data.hadiah)}</b> pada ${tglPanjang(S.ars.jadwal[r.data.putaran - 1].tanggal)}.</p>${r.data.selesai ? '<p class="info kuning">Ini putaran terakhir. Arisan selesai.</p>' : ''}<button class="btn utama" data-a="tutup">Tutup</button></div>`);
+        muatArisan();
+      }, lama + 200);
+    });
+  },
   pakaiEmail() { S.pakaiEmail = !S.pakaiEmail; $('#app').dataset.g = ''; gambar(); const x = $('#hp'); if (x) x.focus(); },
   menuProfil() { S.menuP = !S.menuP; gambar(); if (S.menuP) { const b = $('.menup button'); if (b) b.focus(); } },
   lipat() { const r = document.documentElement.classList.toggle('lipat'); ls.set('lipat', r ? 1 : 0); },
